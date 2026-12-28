@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ServiceItem {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   // Hair | Skin | Wellness | Add-on
+  durationMin Int
+  price       Float
+  isAddon     Boolean  @default(false)
+}
+
+model Booking {
+  id           String   @id @default(cuid())
+  tokenCode    String   @unique
+  customerName String
+  phone        String
+  staffName    String
+  servicesJson String
+  slotTime     String
+  totalMin     Int
+  totalPrice   Float
+  status       String   @default("BOOKED") // BOOKED | CHECKED_IN | IN_CHAIR | COMPLETED
+  isWalkIn     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([status])
+  @@index([slotTime])
+}
